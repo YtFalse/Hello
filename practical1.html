@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practical 1</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#1d2733;--muted:#5b6b7b;--brand:#1f3a5f;--brand2:#2d548c;--soft:#e8edf3;--code-bg:#0f1b2d;--code-ink:#e6edf6;--line:#d9e0e8}
+@media (prefers-color-scheme:dark){:root{--bg:#10161d;--card:#18212b;--ink:#e6edf3;--muted:#9aa9b8;--brand:#2d548c;--brand2:#3a68a8;--soft:#223041;--code-bg:#0a1019;--code-ink:#e6edf6;--line:#2b3947}}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);margin:0;line-height:1.55}
+header{background:var(--brand);color:#fff;text-align:center;padding:24px 16px}
+header h1{margin:0 0 6px;font-size:1.5rem}
+header p{margin:0;opacity:.92}
+.container{max-width:900px;margin:22px auto;padding:0 16px}
+.back{display:inline-block;margin-bottom:14px;color:var(--brand2);text-decoration:none;font-weight:bold}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:18px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--soft);padding:10px 14px;font-weight:bold}
+button{background:var(--brand);color:#fff;border:0;padding:8px 16px;border-radius:6px;cursor:pointer;font-size:14px}
+button:hover{background:var(--brand2)}
+.theory{padding:14px 18px}
+.theory h3{margin:14px 0 4px;color:var(--brand2)}
+.theory p{margin:6px 0}
+pre{margin:0;padding:16px;overflow-x:auto;background:var(--code-bg);color:var(--code-ink);font-family:Consolas,Menlo,monospace;font-size:14px;line-height:1.55;white-space:pre}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:4px 0 30px}
+.nav a{color:var(--brand2);text-decoration:none;font-weight:bold}
+a.item{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);margin-bottom:12px;padding:14px 16px;border-radius:10px;text-decoration:none;color:var(--ink)}
+a.item:hover{background:var(--soft)}
+.num{background:var(--brand);color:#fff;min-width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;margin-right:14px}
+</style>
+</head>
+<body>
+<header><h1>Practical 1</h1><p>Declare and Initialize Variables of Different Data Types and Display Their Sizes</p></header>
+<div class="container">
+<a class="back" href="index.html">&larr; Back to list</a>
+
+<div class="box">
+<div class="bar"><span>Theory</span><button id="btn1" onclick="copyFrom('theory','btn1')">Copy Theory</button></div>
+<div class="theory" id="theory">
+<h3>Aim</h3>
+<p>To declare and initialize different C data types and display their memory size using sizeof().</p>
+<h3>Theory</h3>
+<p>Variables store data in a program. Each variable has a data type that decides what kind of value it can hold and how much memory it occupies.</p>
+<p>Common data types are int (integer), float (decimal), double (large-precision decimal), char (character), short, long and long double. Their sizes may vary depending on the system.</p>
+<p>The sizeof() operator returns the memory size of a variable or data type in bytes.</p>
+<h3>Algorithm</h3>
+<p>1. Start the program.</p>
+<p>2. Declare variables of different data types: int, float, double, char, short, long and long double.</p>
+<p>3. Initialize each variable with a value.</p>
+<p>4. Use printf() with sizeof() to display the size of each variable in bytes.</p>
+<p>5. Stop the program.</p>
+</div>
+</div>
+
+<div class="box">
+<div class="bar"><span>Code</span><button id="btn2" onclick="copyFrom('code','btn2')">Copy Code</button></div>
+<pre id="code">#include &lt;stdio.h&gt;
+
+int main() {
+    // Step 1: Declare and initialize variables
+    int a = 10;
+    float b = 3.14;
+    double c = 9.876;
+    char ch = &#x27;A&#x27;;
+    short s = 100;
+    long l = 100000;
+    long double ld = 123.456;
+
+    // Step 2: Display variable sizes
+    printf(&quot;Size of int: %zu bytes\n&quot;, sizeof(a));
+    printf(&quot;Size of float: %zu bytes\n&quot;, sizeof(b));
+    printf(&quot;Size of double: %zu bytes\n&quot;, sizeof(c));
+    printf(&quot;Size of char: %zu byte\n&quot;, sizeof(ch));
+    printf(&quot;Size of short: %zu bytes\n&quot;, sizeof(s));
+    printf(&quot;Size of long: %zu bytes\n&quot;, sizeof(l));
+    printf(&quot;Size of long double: %zu bytes\n&quot;, sizeof(ld));
+
+    return 0;
+}</pre>
+</div>
+
+<div class="nav"><span></span><a href="practical2.html">Practical 2 &rarr;</a></div>
+</div>
+<script>
+function copyFrom(id,btnId){
+  var el=document.getElementById(id);
+  var t=(id==='code')?el.textContent:el.innerText.trim();
+  var b=document.getElementById(btnId);var old=b.textContent;
+  function ok(){b.textContent='Copied!';setTimeout(function(){b.textContent=old},1500)}
+  function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+}
+</script>
+</body>
+</html>

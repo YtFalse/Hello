@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practical 2</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#1d2733;--muted:#5b6b7b;--brand:#1f3a5f;--brand2:#2d548c;--soft:#e8edf3;--code-bg:#0f1b2d;--code-ink:#e6edf6;--line:#d9e0e8}
+@media (prefers-color-scheme:dark){:root{--bg:#10161d;--card:#18212b;--ink:#e6edf3;--muted:#9aa9b8;--brand:#2d548c;--brand2:#3a68a8;--soft:#223041;--code-bg:#0a1019;--code-ink:#e6edf6;--line:#2b3947}}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);margin:0;line-height:1.55}
+header{background:var(--brand);color:#fff;text-align:center;padding:24px 16px}
+header h1{margin:0 0 6px;font-size:1.5rem}
+header p{margin:0;opacity:.92}
+.container{max-width:900px;margin:22px auto;padding:0 16px}
+.back{display:inline-block;margin-bottom:14px;color:var(--brand2);text-decoration:none;font-weight:bold}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:18px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--soft);padding:10px 14px;font-weight:bold}
+button{background:var(--brand);color:#fff;border:0;padding:8px 16px;border-radius:6px;cursor:pointer;font-size:14px}
+button:hover{background:var(--brand2)}
+.theory{padding:14px 18px}
+.theory h3{margin:14px 0 4px;color:var(--brand2)}
+.theory p{margin:6px 0}
+pre{margin:0;padding:16px;overflow-x:auto;background:var(--code-bg);color:var(--code-ink);font-family:Consolas,Menlo,monospace;font-size:14px;line-height:1.55;white-space:pre}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:4px 0 30px}
+.nav a{color:var(--brand2);text-decoration:none;font-weight:bold}
+a.item{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);margin-bottom:12px;padding:14px 16px;border-radius:10px;text-decoration:none;color:var(--ink)}
+a.item:hover{background:var(--soft)}
+.num{background:var(--brand);color:#fff;min-width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;margin-right:14px}
+</style>
+</head>
+<body>
+<header><h1>Practical 2</h1><p>Arithmetic, Relational and Logical Operations in C</p></header>
+<div class="container">
+<a class="back" href="index.html">&larr; Back to list</a>
+
+<div class="box">
+<div class="bar"><span>Theory</span><button id="btn1" onclick="copyFrom('theory','btn1')">Copy Theory</button></div>
+<div class="theory" id="theory">
+<h3>Aim</h3>
+<p>To perform arithmetic, relational and logical operations and display their results.</p>
+<h3>Theory</h3>
+<p>C operators perform operations on variables and values.</p>
+<p>Arithmetic operators (+, -, *, /, %) perform mathematical calculations. The modulus (%) operator gives the remainder after integer division.</p>
+<p>Relational operators (==, !=, &gt;, &lt;, &gt;=, &lt;=) compare two values and return 1 for true or 0 for false.</p>
+<p>Logical operators (&amp;&amp;, ||, !) combine conditions or reverse a condition. AND is true when both conditions are true; OR is true when at least one is true; NOT reverses the result.</p>
+<h3>Algorithm</h3>
+<p>1. Start the program.</p>
+<p>2. Declare and initialize two integer variables a and b.</p>
+<p>3. Perform arithmetic operations: +, -, *, / and %.</p>
+<p>4. Display the arithmetic results.</p>
+<p>5. Perform relational operations: ==, !=, &lt;, &gt;, &lt;= and &gt;=, then display the results.</p>
+<p>6. Perform logical operations: &amp;&amp;, || and !, then display the results.</p>
+<p>7. Stop the program.</p>
+</div>
+</div>
+
+<div class="box">
+<div class="bar"><span>Code</span><button id="btn2" onclick="copyFrom('code','btn2')">Copy Code</button></div>
+<pre id="code">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 10, b = 5;
+
+    // Arithmetic operations
+    printf(&quot;Arithmetic Operations:\n&quot;);
+    printf(&quot;a + b = %d\n&quot;, a + b);
+    printf(&quot;a - b = %d\n&quot;, a - b);
+    printf(&quot;a * b = %d\n&quot;, a * b);
+    printf(&quot;a / b = %d\n&quot;, a / b);
+    printf(&quot;a %% b = %d\n\n&quot;, a % b);
+
+    // Relational operations
+    printf(&quot;Relational Operations:\n&quot;);
+    printf(&quot;a == b : %d\n&quot;, a == b);
+    printf(&quot;a != b : %d\n&quot;, a != b);
+    printf(&quot;a &gt; b  : %d\n&quot;, a &gt; b);
+    printf(&quot;a &lt; b  : %d\n&quot;, a &lt; b);
+    printf(&quot;a &gt;= b : %d\n&quot;, a &gt;= b);
+    printf(&quot;a &lt;= b : %d\n\n&quot;, a &lt;= b);
+
+    // Logical operations
+    printf(&quot;Logical Operations:\n&quot;);
+    printf(&quot;(a &gt; b) &amp;&amp; (b &gt; 0) : %d\n&quot;, (a &gt; b) &amp;&amp; (b &gt; 0));
+    printf(&quot;(a &gt; b) || (b &lt; 0) : %d\n&quot;, (a &gt; b) || (b &lt; 0));
+    printf(&quot;!(a &gt; b) : %d\n&quot;, !(a &gt; b));
+
+    return 0;
+}</pre>
+</div>
+
+<div class="nav"><a href="practical1.html">&larr; Practical 1</a><a href="practical3.html">Practical 3 &rarr;</a></div>
+</div>
+<script>
+function copyFrom(id,btnId){
+  var el=document.getElementById(id);
+  var t=(id==='code')?el.textContent:el.innerText.trim();
+  var b=document.getElementById(btnId);var old=b.textContent;
+  function ok(){b.textContent='Copied!';setTimeout(function(){b.textContent=old},1500)}
+  function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+}
+</script>
+</body>
+</html>
